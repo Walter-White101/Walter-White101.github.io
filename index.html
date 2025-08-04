@@ -1,65 +1,220 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Your Name - QR Code Developer</title>
-  <!-- Bootstrap CSS CDN -->
+  <title>Abdo Dev | QR Code Generator Specialist</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* Dark Mode Background & Text */
+    body {
+      background-color: #121212;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+    /* Navbar */
+    nav.navbar {
+      background-color: #1e1e1e;
+    }
+    nav.navbar .nav-link {
+      color: #ccc;
+      transition: color 0.3s;
+    }
+    nav.navbar .nav-link:hover,
+    nav.navbar .nav-link.active {
+      color: #0f9d58;
+      font-weight: 600;
+    }
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+    /* Profile Image */
+    .profile-img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #0f9d58;
+      box-shadow: 0 0 15px #0f9d58aa;
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+    }
+    .profile-img:hover {
+      transform: scale(1.05);
+    }
+    /* Headings */
+    h1 {
+      color: #0f9d58;
+      font-weight: 700;
+      font-size: 3rem;
+    }
+    h2 {
+      font-weight: 400;
+      color: #bbbbbb;
+      margin-bottom: 20px;
+    }
+    /* Section Titles */
+    .section-title {
+      border-bottom: 2px solid #0f9d58;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: #0f9d58;
+    }
+    /* Description */
+    p.description {
+      font-size: 1.1rem;
+      color: #ddd;
+      margin-bottom: 30px;
+    }
+    /* Links */
+    .social-links a {
+      color: #0f9d58;
+      margin: 0 12px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    .social-links a:hover {
+      color: #14c764;
+    }
+    /* Projects */
+    .project-card {
+      background-color: #2a2a2a;
+      padding: 18px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      background-color: #0f9d58;
+      color: #121212;
+      transform: translateY(-5px);
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 50px;
+      padding-bottom: 15px;
+    }
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+    }
+    .fade-in.delay-1 {
+      animation-delay: 0.3s;
+    }
+    .fade-in.delay-2 {
+      animation-delay: 0.6s;
+    }
+    .fade-in.delay-3 {
+      animation-delay: 0.9s;
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* Responsive tweaks */
+    @media (max-width: 576px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      .profile-img {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <header class="bg-primary text-white text-center py-5 mb-4">
-    <div class="container">
-      <h1 class="fw-light">Your Name</h1>
-      <p class="lead">Professional QR Code Developer & Programmer</p>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- About Me Section -->
-    <section id="about" class="mb-5">
-      <h2>About Me</h2>
-      <p>I specialize in creating custom and reliable QR codes using my own desktop program called <strong>qr_api</strong>. My goal is to deliver fast, accurate, and professional QR code solutions that help businesses and individuals connect easily.</p>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="mb-5">
-      <h2>Skills</h2>
-      <ul>
-        <li>QR Code Generation</li>
-        <li>Python Programming</li>
-        <li>API Development</li>
-        <li>Image Editing & Advertisement Design</li>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand text-success fw-bold" href="#">Abdo Dev</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" style="filter: invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
-    </section>
+    </div>
+  </div>
+</nav>
 
-    <!-- Projects Section -->
-    <section id="projects" class="mb-5">
-      <h2>Projects</h2>
-      <p>Developed <strong>qr_api</strong>, a desktop app for generating QR codes. Delivered custom QR code projects and marketing materials.</p>
-      <img src="images/your-ad-image.jpg" alt="QR Code Advertisement" class="img-fluid rounded shadow" />
-    </section>
+<!-- Main Content -->
+<div class="container text-center" id="home">
 
-    <!-- Contact Section -->
-    <section id="contact" class="mb-5">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:youremail@example.com">youremail@example.com</a></p>
-      <p>Fiverr: <a href="https://www.fiverr.com/yourusername" target="_blank" rel="noopener noreferrer">yourusername</a></p>
-    </section>
+  <img src="Lucid_Origin_Create_a_professional_profile_photo_of_a_young_ma_0.jpg" alt="Abdo Dev" class="profile-img fade-in delay-1" />
 
-  </main>
+  <h1 class="fade-in delay-2">Abdo Dev</h1>
+  <h2 class="fade-in delay-3">QR Code Generator Specialist</h2>
 
-  <footer class="bg-light text-center py-3">
-    <small>© 2025 Your Name. All rights reserved.</small>
-  </footer>
+  <p class="description fade-in delay-3">
+    I’m a dedicated specialist in creating powerful and reliable QR Code Generator applications.
+    I combine clean design with strong programming skills to deliver professional and convincing solutions
+    that help businesses and individuals bring their ideas to life.
+  </p>
 
-  <!-- Bootstrap JS Bundle CDN (includes Popper) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Custom JS -->
-  <script src="js/script.js"></script>
+</div>
+
+<!-- About Section -->
+<div class="container" id="about">
+  <h3 class="section-title fade-in">About Me</h3>
+  <p class="fade-in delay-1">
+    Passionate developer and specialist in QR Code solutions. Experienced in front-end and back-end technologies,
+    committed to delivering clean, maintainable, and performant code.
+  </p>
+</div>
+
+<!-- Projects Section -->
+<div class="container" id="projects">
+  <h3 class="section-title fade-in">Projects & Highlights</h3>
+
+  <div class="project-card fade-in delay-1" title="QR Code Generator Project">
+    • <strong>QR Code Generator</strong> — Full web app generating dynamic QR codes with customization features.
+  </div>
+  <div class="project-card fade-in delay-2" title="Other Projects">
+    • More projects coming soon... Stay tuned!
+  </div>
+</div>
+
+<!-- Contact Section -->
+<div class="container" id="contact">
+  <h3 class="section-title fade-in">Contact Me</h3>
+  <p class="fade-in delay-1">
+    Feel free to reach out via any platform below:
+  </p>
+  <div class="social-links fade-in delay-2">
+    <a href="https://github.com/Walter-White101" target="_blank" rel="noopener noreferrer">GitHub</a> |
+    <a href="https://t.me/Walter_White101" target="_blank" rel="noopener noreferrer">Telegram</a> |
+    <a href="mailto:walterwhite@example.com" target="_blank" rel="noopener noreferrer">Email</a>
+  </div>
+  <button class="btn btn-success mt-3 fade-in delay-3" onclick="window.location.href='mailto:walterwhite@example.com'">Send Email</button>
+</div>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 Abdo Dev. All rights reserved.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
